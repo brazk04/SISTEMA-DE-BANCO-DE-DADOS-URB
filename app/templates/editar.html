@@ -1,0 +1,251 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADICIONAR ATLETA</title>
+</head>
+<body>
+    <style>
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: #007e3a;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+        .back-btn:hover {
+            background: #00a859;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 168, 89, 0.4);
+        }
+    </style>
+    <a href="{% url 'index' %}" class="back-btn">Voltar</a>""
+
+
+    <style>
+.floating-square {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background: rgba(0, 126, 58, 0.1);
+    bottom: -20px;
+    z-index: -1;
+    animation: float linear forwards;
+}
+
+@keyframes float {
+    from {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.1;
+    }
+    to {
+        transform: translateY(-100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+</style>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+    }
+
+    body {
+        background: #000;
+        min-height: 100vh;
+        overflow-x: hidden;
+        position: relative;
+    }
+
+    .container {
+        position: relative;
+        z-index: 1;
+        max-width: 800px;
+        margin: 2rem auto;
+        padding: 2rem;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border-radius: 15px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+    }
+
+    h1 {
+        color: #007e3a;
+        text-align: center;
+        margin-bottom: 2rem;
+        font-size: 2.5rem;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    label {
+        display: block;
+        color: #fff;
+        margin-bottom: 0.5rem;
+        font-weight: bold;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="file"] {
+        width: 100%;
+        padding: 10px;
+        border: none;
+        border-radius: 5px;
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+        transition: all 0.3s ease;
+    }
+
+    input:focus {
+        background: rgba(255, 255, 255, 0.2);
+        outline: none;
+        box-shadow: 0 0 5px #007e3a;
+    }
+
+    .submit-btn {
+        background: #007e3a;
+        color: white;
+        padding: 12px 30px;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        width: 100%;
+        font-size: 1.1rem;
+        font-weight: bold;
+        transition: all 0.3s ease;
+    }
+
+    .submit-btn:hover {
+        background: #00a859;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 168, 89, 0.4);
+    }
+
+    .image-preview {
+        margin-top: 10px;
+        min-height: 100px;
+        border: 2px dashed rgba(4, 199, 82, 0.3);
+        border-radius: 5px;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(0) rotate(0deg); }
+        100% { transform: translateY(-1000px) rotate(720deg); }
+    }
+
+    .squares li {
+        position: absolute;
+        display: block;
+        list-style: none;
+        width: 20px;
+        height: 20px;
+        background: rgba(255, 107, 0, 0.2);
+        animation: float 25s linear infinite;
+    }
+
+    body::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: url("{% static 'adulto.jpg' %}") center/cover no-repeat;
+        opacity: 0.05;
+        z-index: -1;
+    }
+</style>
+<body>
+    <div class="container">
+        <h1>Cadastrar Atleta/Comissão</h1>
+        <form method="POST" action="{% url 'editar' membro.id %}" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="nome">Nome Completo:</label>
+                <input type="text" id="nome" name="nome" value="{{ membro.nome }}" required>
+            </div>
+            <div class="form-group">
+                <label for="idade">Idade:</label>
+                <input type="text" id="idade" name="idade" value="{{ membro.idade }}" required>
+            </div>
+            <div class="form-group">
+                <label for="data_nascimento">Data de Nascimento:</label>
+                <input type="date" id="data_nascimento" name="data_nascimento" value="{{ membro.datanasc }}" required>
+            </div>
+            <div class="form-group">
+                <label for="cargo">Cargo:</label>
+                <input type="text" id="cargo" name="cargo" value="{{ membro.cargo }}" required>
+            </div>
+            <div class="form-group">
+                <label for="numero">Numero:</label>
+                <input type="text" id="numero" name="numero" value="{{ membro.numero }}" required>
+            </div>
+            <div class="form-group">
+                <label for="telefone">Telefone:</label>
+                <input type="text" id="telefone" name="telefone" value="{{ membro.telefone }}" required>
+            </div>
+            <div class="form-group">
+                <label for="cpf">CPF:</label>
+                <input type="text" id="cpf" name="cpf" value="{{ membro.cpf }}" required>
+            </div>
+            <div class="form-group">
+                <label for="rg">RG:</label>
+                <input type="text" id="rg" name="rg" value="{{ membro.rg }}" required>
+            </div>
+            <div class="form-group">
+                <label for="data_registro">Data Registro:</label>
+                <input type="date" id="data_registro" name="data_registro" value="{{ membro.data_registro }}" required>
+            </div>
+            <div class="form-group">
+                <label for="categoria">Categoria:</label>
+                <input type="text" id="categoria" name="categoria" value="{{ membro.categoria }}" required>
+            </div>
+            <div class="form-group">
+                <label for="posicao">Posição:</label>
+                <input type="text" id="posicao" name="posicao" value="{{ membro.posicao }}" required>
+            </div>
+            <div class="form-group">
+                <label for="altura">Altura:</label>
+                <input type="text" id="altura" name="altura" value="{{ membro.altura }}" required>
+            </div>
+            <div class="form-group">
+                <label for="peso">Peso:</label>
+                <input type="text" id="peso" name="peso" value="{{ membro.peso }}" required>
+            </div>
+            <div class="form-group">
+                <label for="endereco">Endereço:</label>
+                <input type="text" id="endereco" name="endereco" value="{{ membro.endereco }}" required>
+            </div>
+            <div class="form-group">
+                <label for="cep">Cep:</label>
+                <input type="text" id="cep" name="cep" value="{{ membro.cep }}" required>
+            </div>
+            <div class="form-group">
+                <label for="foto">Foto:</label>
+                <input type="file" id="foto" name="foto" accept="image/*">
+                <div class="image-preview" id="imagePreview"></div>
+            </div>
+            <div class="form-group">
+                <label for="foto">Imagens:</label>
+                <input type="file" id="imagens" name="imagens" accept="image/*" multiple>
+                <div class="image-preview" id="imagePreview"></div>
+            </div>
+            <button type="submit" class="submit-btn">Cadastrar</button>
+        </form>
+    </div>

@@ -1,0 +1,231 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DETALHES</title>
+</head>
+<div class="moving-squares"></div>
+    <div class="login-container">
+        <script>
+            function createSquare() {
+                const square = document.createElement('div');
+                square.classList.add('square');
+                square.style.left = Math.random() * 100 + 'vw';
+                square.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                document.querySelector('.moving-squares').appendChild(square);
+                setTimeout(() => {
+                    square.remove();
+                }, 5000);
+            }
+
+            setInterval(createSquare, 300);
+        </script>
+
+        <style>
+            .moving-squares {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                z-index: -1;
+                overflow: hidden;
+            }
+            .square {
+                position: absolute;
+                width: 20px;
+                height: 20px;
+                background: rgba(0, 168, 89, 0.1);
+                transform: rotate(45deg);
+                bottom: -20px;
+                animation: moveUp linear forwards;
+            }
+            @keyframes moveUp {
+                to {
+                    transform: translateY(-100vh) rotate(45deg);
+                }
+            }
+        </style>
+
+<body>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+        * {
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .profile-container {
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .profile-image {
+            box-shadow: 0 0 20px rgba(0, 126, 58, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .profile-image:hover {
+            transform: scale(1.05);
+        }
+
+        .info-section {
+            color: #ffffff;
+            border-left: 3px solid #007e3a;
+            transition: all 0.3s ease;
+        }
+
+        .info-section:hover {
+            transform: translateX(10px);
+            background-color: rgba(0, 126, 58, 0.1);
+        }
+
+        .info-section p {
+            margin: 15px 0;
+            padding: 5px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .back-button {
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 126, 58, 0.2);
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #0a0a0a;
+            margin: 0;
+            padding: 0;
+        }
+        .profile-container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: rgba(35, 39, 42, 0.8);
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .profile-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto;
+            display: block;
+            border: 5px solid #007e3a;
+        }
+        .profile-info {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .profile-info h1 {
+            color: #007e3a;
+            margin-bottom: 10px;
+        }
+        .info-section {
+            margin: 20px 0;
+            padding: 15px;
+            background-color: rgba(35, 39, 42, 0.8);
+            border-radius: 5px;
+        }
+        .back-button {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #007e3a;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+        .back-button:hover {
+            background-color: #00a24cff;
+        }
+
+        body::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: url("{% static 'base.jpg' %}") center/cover no-repeat;
+        opacity: 0.05;
+        z-index: -1;
+    }
+    </style>
+
+    <div class="profile-container">
+        <img src="{{ membro.foto.url }}" alt="Foto de perfil" class="profile-image">
+        
+        <div class="profile-info">
+            <h1>{{ membro.nome }}</h1>
+            
+            <div class="info-section">
+                <p><strong>Cargo:</strong> {{ membro.cargo }}</p>
+                <p><strong>Idade:</strong> {{ membro.idade }}</p>
+                <p><strong>Camisa:</strong> {{ membro.numero }}</p>
+                <p><strong>Posição:</strong> {{ membro.posicao }}</p>
+                <p><strong>Altura:</strong> {{ membro.altura }}</p>
+                <p><strong>Peso:</strong> {{ membro.peso }}</p>
+
+                <p><strong>Data de Nascimento:</strong> {{ membro.data_nascimento }}</p>
+                <p><strong>Data de Registro:</strong> {{ membro.data_registro }}</p>
+                <p><strong>CPF:</strong> {{ membro.cpf }}</p>
+                <p><strong>RG:</strong> {{ membro.rg }}</p>
+                <p><strong>Telefone:</strong> {{ membro.telefone }}</p>
+                <p><strong>Endereço:</strong> {{ membro.endereco }}</p>
+            </div>
+            
+            <a href="{% url 'index' %}" class="back-button">Voltar</a>
+        </div>
+    </div>
+    <style>
+        .images-section {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: rgba(35, 39, 42, 0.8);
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+        .images-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+        .member-image {
+            width: 400px;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid #007e3a;
+            transition: transform 0.3s ease;
+        }
+        .member-image:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(0, 126, 58, 0.5);
+        }
+        .images-title {
+            color: #007e3a;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+    </style>
+
+
+    <div class="images-section">
+        <h2 class="images-title">Galeria</h2>
+        <div class="images-grid">
+            {% for img in imagens %}
+                <img src="{{ img.imagem.url }}" alt="Imagem do membro" class="member-image">
+            {% endfor %}
+        </div>
+    
+        </div>
+    </div>
+    
+</body>
+</html>

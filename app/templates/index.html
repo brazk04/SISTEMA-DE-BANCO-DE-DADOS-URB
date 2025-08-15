@@ -1,0 +1,355 @@
+{% load static %}
+
+
+<style>
+    .add-button {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background: #007e3a;
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 60px;
+        height: 60px;
+        font-size: 24px;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        transition: transform 0.2s, background 0.2s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .add-button:hover {
+        transform: scale(1.1);
+        background: #00a859;
+    }
+</style>
+<a href="{% url "adicionar" %}" class="add-button">+</a>
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URB - BASE DE DADOS</title>
+</head>
+<body>
+
+
+    <style>
+.floating-square {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background: rgba(0, 126, 58, 0.1);
+    bottom: -20px;
+    z-index: -1;
+    animation: float linear forwards;
+}
+
+@keyframes float {
+    from {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.1;
+    }
+    to {
+        transform: translateY(-100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+</style>
+
+   
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap');
+
+    body {
+        background: #0a0a0a;
+        color: #ffffff;
+        font-family: 'Montserrat', sans-serif;
+        margin: 0;
+        padding: 0;
+        position: relative;
+    }
+    body::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: url("{% static 'urb.png' %}") center/contain no-repeat;
+        opacity: 0.05;
+        z-index: -1;
+    }
+    .header {
+        background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+        padding: 20px 40px;
+        border-bottom: 3px solid #007e3a; /* Verde da logo URB */
+        box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .header img {
+        height: 65px;
+        filter: drop-shadow(0 0 8px #007e3a);
+        transition: transform 0.3s ease;
+        margin-bottom: 15px;
+    }
+    .header img:hover {
+        transform: scale(1.05);
+    }
+    .header h1 {
+        font-size: 2.4rem;
+        background: linear-gradient(90deg, #007e3a 0%, #00a859 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        font-weight: 600;
+        margin: 0;
+        letter-spacing: 1px;
+    }
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<style>
+    body {
+        background: #181818;
+        color: #f5f5f5;
+        font-family: 'Segoe UI', Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+    }
+    .header {
+        display: flex;
+        align-items: center;
+        padding: 24px 40px 16px 40px;
+        background: #23272a;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .header img {
+        height: 56px;
+        margin-right: 20px;
+    }
+    .header h1 {
+        font-size: 2.2rem;
+        font-weight: 600;
+        letter-spacing: 2px;
+        color: #f5f5f5;
+        margin: 0;
+    }
+    .container {
+        max-width: 1200px;
+        margin: 40px auto;
+        padding: 0 24px;
+    }
+    .section-title {
+        font-size: 1.5rem;
+        font-weight: 500;
+        margin-bottom: 18px;
+        color: #f5f5f5;
+        letter-spacing: 1px;
+        
+    }
+    .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+        justify-content: center;
+    }
+
+    @media (max-width: 1000px) {
+        .cards-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 650px) {
+        .cards-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+    .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 300px));
+        gap: 24px;
+        justify-content: center;
+    }
+
+    .card {
+        width: 300px;
+        height: 450px;
+        margin: 0 auto;
+    }
+
+    .card-image {
+        width: 100%;
+        height: 250px;
+        overflow: hidden;
+    }
+
+    .card-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 24px;
+    }
+    .card {
+        background: #23272a;
+        border-radius: 14px;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        transition: transform 0.15s;
+    }
+    .card:hover {
+        transform: translateY(-4px) scale(1.03);
+        box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+    }
+    .card .card-title {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: #007e3a;
+        margin-bottom: 6px;
+    }
+    .card .card-info {
+        font-size: 1rem;
+        color: #f5f5f5;
+        margin-bottom: 2px;
+    }
+    @media (max-width: 600px) {
+        .header {
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 16px;
+        }
+        .container {
+            padding: 0 8px;
+        }
+    }
+</style>
+<style>
+    .search-container {
+        max-width: 600px;
+        margin: 20px auto;
+        padding: 0 20px;
+    }
+    .search-form {
+        display: flex;
+        gap: 10px;
+    }
+    .search-input {
+        flex: 1;
+        padding: 12px 20px;
+        border: 2px solid #007e3a;
+        border-radius: 25px;
+        background: #23272a;
+        color: white;
+        font-size: 16px;
+        outline: none;
+        transition: all 0.3s ease;
+    }
+    .search-input:focus {
+        border-color: #00a859;
+        box-shadow: 0 0 10px rgba(0,126,58,0.2);
+    }
+    .search-button {
+        padding: 12px 25px;
+        background: #007e3a;
+        border: none;
+        border-radius: 25px;
+        color: white;
+        cursor: pointer;
+        font-size: 16px;
+        transition: background 0.3s ease;
+    }
+    .search-button:hover {
+        background: #00a859;
+    }
+</style>
+
+<div class="search-container">
+    <form method="GET" class="search-form">
+        <input type="text" name="search" class="search-input" placeholder="Buscar membro..." value="{{ request.GET.search }}">
+        <button type="submit" href="{% url "barra_pesquisa" %}" class="search-button">Buscar</button>
+    </form>
+</div>
+
+<div class="header">
+    <img src="{% static 'urb.png' %}" alt="Logo URB">
+    <h1>URB - BASE DE DADOS</h1>
+</div>
+<div class="container">
+    <div>
+        <div class="section-title">Atletas/Comissão</div>
+        <div class="cards-grid">
+            {% for i in dados %}
+            <div class="card">
+                <div class="card-image">
+                    <img src="{{ i.foto.url }}" alt="{{ i.nome }}" style="width:300px; border-radius: 8px;">
+                </div>
+                <div class="card-title">{{ i.nome }}</div>
+                <div class="card-info">CPF: {{ i.cpf }}</div>
+                <div class="card-info">Telefone: {{ i.telefone }}</div>
+                <div class="card-info">Idade: {{ i.idade }}</div>
+                <div class="card-actions">
+                    <a href="{% url "detalhes" i.id %}" class="btn-card">Detalhes</a>
+                    <a href="{% url "editar" i.id %}" class="btn-card">Editar</a>
+                    <a href="{% url "excluir" i.id %}" class="btn-card" onclick="return confirm('Tem certeza que deseja excluir este membro? Todos os dados serão removidos.')">Excluir</a>
+                </div>
+                <style>
+                    .card-actions {
+                        display: flex;
+                        gap: 8px;
+                        margin-top: 12px;
+                    }
+                    .btn-carde{
+                        background: #c30000ff;
+                        color: white;
+                        text-decoration: none;
+                        padding: 6px 12px;
+                        border-radius: 4px;
+                        font-size: 14px;
+                        transition: background 0.2s;
+                        flex: 1;
+                        text-align: center;
+                        
+                    }
+                    .btn-card {
+                        background: #007e3a;
+                        color: white;
+                        text-decoration: none;
+                        padding: 6px 12px;
+                        border-radius: 4px;
+                        font-size: 14px;
+                        transition: background 0.2s;
+                        flex: 1;
+                        text-align: center;
+                    }
+                    .btn-card:hover {
+                        background: #00a859;
+                    }
+                </style>
+            </div>
+            {% empty %}
+            <div style="color:#bbb;">Nenhum membro cadastrado.</div>
+            {% endfor %}
+        </div>
+    </div>
+    
+    
+</div>
+
+
+    
+    
+</body>
+</html>
